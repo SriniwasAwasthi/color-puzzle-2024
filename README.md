@@ -1,15 +1,14 @@
 <div align="center">
 
-# ⚡ Color Puzzle 2024 (Cyber Arcade Platform & Native Android APK)
+# ⚡ Color Puzzle 2024 (Cyber Arcade Web Platform)
 
-**An offline-first, multi-mode 2024/2048 strategy gaming platform with a 75-level RPG Campaign, Boss Battles, Custom Level Studio, Soft Jazz Web Audio Synthesizer, and a native Kotlin Android APK.**
+**An offline-first, multi-mode 2024 sliding-puzzle gaming platform featuring a 75-level RPG Campaign, Boss Battles, Custom Level Studio, Soft Jazz Web Audio Synthesizer, and AI Coach—built with React 18, TypeScript, Tailwind CSS v4, and Vite.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Vite](https://img.shields.io/badge/Vite-5.2-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-[![Android](https://img.shields.io/badge/Android-Native_APK_(API_24%E2%80%9336)-3DDC84?style=for-the-badge&logo=android&logoColor=black)](android/)
 [![Web Audio](https://img.shields.io/badge/Audio-Soft_Jazz_Web_Audio_Synth-EC4899?style=for-the-badge&logo=musicbrainz&logoColor=white)](src/hooks/useMusic.ts)
 
 [Features](#-key-features--technical-novelty) • [Application Showcase](#-application-showcase--ui-tour) • [Architecture](#-system-architecture) • [Setup Guide](#-step-by-step-implementation--setup-guide) • [How to Use](#-how-to-use--interactive-workflows) • [Project Structure](#-project-structure) • [Tech Stack](#-tech-stack) • [Verification](#-verification--testing) • [Contributing](#-contributing) • [License](#-license)
@@ -20,37 +19,36 @@
 
 ## 📖 Overview
 
-**Color Puzzle 2024** evolves the classic sliding-number puzzle into a complete, zero-backend, offline-ready Cyber Arcade gaming platform. Designed for desktop browsers and tuned specifically for high-refresh AMOLED mobile displays (such as 20:9 Android 14 devices), every screen splits cleanly into seven dedicated platform sections—**Game**, **Maps**, **Studio**, **Shop**, **Skills**, **Daily**, and **Gauntlet**—reachable through a top navigation bar on desktop and a safe-area bottom thumb dock on mobile.
+**Color Puzzle 2024** evolves the classic sliding-number puzzle into a complete, zero-backend, offline-ready Cyber Arcade web platform. Engineered for desktop browsers as well as responsive touch viewports, every major workflow is separated into seven dedicated sections—**Game**, **Maps**, **Studio**, **Shop**, **Skills**, **Daily**, and **Gauntlet**—accessible from a sticky top navigation bar on desktop and a gesture-safe bottom thumb dock on mobile.
 
-Rather than relying on remote media servers or paid backends, the entire application synthesizes its **Soft Jazz Lounge** music and **432 Hz SFX Synth Packs** in real time via the Web Audio API, runs an **Expectimax-style AI Hint Coach** inside a dedicated Web Worker, renders **Victory Share Cards** on HTML5 Canvas, and persists all progression locally in browser/WebView storage. It also ships with a lightweight native Kotlin Android shell (`android/`) powered by `WebViewAssetLoader` for standalone offline APK installation with zero Internet permission required.
+Rather than relying on external media assets or mandatory remote APIs, the entire application synthesizes its **Soft Jazz Lounge** music and **432 Hz SFX Synth Packs** in real time via the Web Audio API, runs an **AI Hint Coach** inside a dedicated Web Worker (`aiHint.worker.ts`), renders shareable **PNG Victory Cards** on HTML5 Canvas, and persists all player progression directly in `localStorage`.
 
 ---
 
 ## ✨ Key Features & Technical Novelty
 
-- 🎛️ **7 Dedicated Platform Sections & Responsive Mobile Dock:**
-  - Seamless routing across **Game**, **Maps**, **Studio**, **Shop**, **Skills**, **Daily**, and **Gauntlet** (`AppNav.tsx`) with AMOLED dark/light themes, safe-area inset handling, `overscroll-behavior: none` anti-pull-to-refresh protection, and a `20px` high-refresh touch swipe recognizer (`useSwipe.ts`).
+- 🎛️ **7 Dedicated Platform Sections & Adaptive Layout:**
+  - Clean navigation across **Game**, **Maps**, **Studio**, **Shop**, **Skills**, **Daily**, and **Gauntlet** (`AppNav.tsx`) with dark/light theme support, `overscroll-behavior: none` swipe stability, and touch gesture controls (`useSwipe.ts`).
 - 🗺️ **75-Stage Campaign & 8 Boss Encounters:**
-  - Three chapters (*Sanctuary*, *Ascension*, *Infinity*) spanning `3×3`, `4×4`, `5×5`, and `6×6` grids, featuring **Obstacles (🪨)**, **Frozen Ice (❄️)**, **Countdown Bombs (💣)**, **Magnets (🧲)**, **Double-Score Tiles (✨)**, **Prism Wildcards (🦎)**, **Warp Portals (🌀)**, **Mystery Crates (🎁)**, and **8 Bosses** with telegraphed attacks and **3× Critical Weak-Points (🎯)**.
+  - Three chapters (*Sanctuary* `1–25`, *Ascension* `26–50`, *Infinity* `51–75`) spanning `3×3`, `4×4`, `5×5`, and `6×6` grids, featuring **Obstacles (🪨)**, **Frozen Tiles (❄️)**, **Countdown Bombs (💣)**, **Magnets (🧲)**, **Double-Score Tiles (✨)**, **Prism Wildcards (🦎)**, **Warp Portals (🌀)**, **Mystery Crates (🎁)**, and **8 Bosses** (*Frost Warden, Obsidian Golem, Chrono Bomber, Vortex Titan, Prism Sovereign, Nebula Hydra, Quantum Core, Infinity Emperor*) with telegraphed attacks and **3× Critical Weak-Points (🎯)**.
 - 🌪️ **Board Mutators & Time Attack:**
-  - Customize Free Play boards with **Vortex** (rotates the grid every 5 moves), **Conveyor** (shifts tiles along directional belts), **Cross** / **Donut** arena blockers, or **Time Attack** countdown pressure.
+  - Customize Free Play grids (`3×3` to `6×6`, `0–3` obstacles) with **Vortex** (rotates the grid), **Conveyor** (directional belt shifts), **Cross** / **Donut** arena blockers, or **Time Attack** mode.
 - 🤖 **AI Hint Coach (Web Worker) & Live AI Rival Ghost:**
-  - Non-blocking background Web Worker (`aiHint.worker.ts`) with synchronous fallback evaluates monotonicity, empty space, and merge potential to highlight the best move (`⬆️ ⬇️ ⬅️ ➡️`) with confidence percentage.
-  - Seeded **Daily Challenge** includes a live **AI Rival Ghost** (`GhostBoard.tsx`) displaying side-by-side step progression, score lead/deficit, and an expandable live snapshot board.
+  - Non-blocking background Web Worker (`aiHint.worker.ts`) with synchronous fallback evaluates empty space, monotonicity, and merge opportunities to suggest the best move (`⬆️ ⬇️ ⬅️ ➡️`) with a confidence score.
+  - Seeded **Daily Challenge** includes a live **AI Rival Ghost** (`GhostBoard.tsx`) displaying step-by-step pace, score lead/deficit, and an expandable live board view.
 - 🛠️ **Puzzle Studio (Custom Level Designer):**
-  - Paint custom `3×3` to `6×6` boards with numbered tiles, rocks, frozen/magnet/2×/bomb/wildcard/crate cells, and paired warp portals, then save locally (`useSavedPuzzles.ts`) or play immediately.
+  - Paint custom `3×3` to `6×6` boards with numbered tiles (`2–64`), rocks, frozen/magnet/2×/bomb/wildcard/crate cells, and paired warp portals, then save locally (`useSavedPuzzles.ts`) or play immediately.
 - 🛍️ **Cyber Arcade Shop, 17 Tile Skins, 4 Particle FX & Mystery Vault:**
-  - Stock up on **Sledge Hammer (🔨)**, **Tile Swapper (🧲)**, and **Glacier Thaw (🔥)** tactical boosters.
-  - Unlock **17 visual Tile Skins** (*Classic Gloss, Neon Cyber, Liquid Glass, Retro Arcade, Cosmic Gems, Matrix Code, Holo Prism, Obsidian Gold, Magma Core, Glacier Frost, Sakura Silk, Brass Clockwork, Synthwave 84, Celestial Zodiac, Ink & Paper, PCB Circuit, Solar Aurora*) and **4 Merge Particle FX**.
-  - Crack **Daily, Match, Achievement, Boss, and Gauntlet Mystery Boxes** individually or all at once via **Collect All**.
-- 🧬 **Skills & Abilities Lab + 5 Grid Companions:**
-  - Upgrade **6 passive skills** (*Vault Expansion, Lucky Spawns, Bomb Defusal Kit, Fever Sustain, Spirit Synergy, Treasure Hunter*) with coins, and equip **5 companions** (*Ember Fox, Frost Owl, Magnet Lynx, Volt Gecko, Chrono Phoenix*) whose merge-charged ultimates turn tight boards around.
+  - Purchase **Sledge Hammer (🔨)**, **Tile Swapper (🧲)**, and **Glacier Thaw (🔥)** boosters.
+  - Unlock **17 Tile Skins** (*Classic Gloss, Neon Cyber, Liquid Glass, Retro Arcade, Cosmic Gems, Matrix Code, Holo Prism, Obsidian Gold, Magma Core, Glacier Frost, Sakura Silk, Brass Clockwork, Synthwave 84, Celestial Zodiac, Ink & Paper, PCB Circuit, Solar Aurora*) and **4 Merge Particle FX** (*Soft Glow, Electric Sparks, Pulse Rings, Prism Burst*).
+  - Open **Daily, Match, Achievement, Boss, and Gauntlet Mystery Boxes** individually or all at once with **Collect All**.
+- 🧬 **Skills & Abilities Lab + 4 Grid Companions:**
+  - Upgrade **6 passive skills** (*Vault Expansion, Lucky Spawns, Bomb Defusal Kit, Fever Sustain, Spirit Synergy, Treasure Hunter*) with coins.
+  - Collect and equip **4 Grid Companions** (*Ember Fox* — **Solar Surge**, *Cyber Owl* — **Prism Transmute**, *Frost Penguin* — **Polar Purge**, *Star Dragon* — **Meteor Breath**) whose merge-charged ultimates trigger tactical board effects.
 - 🎷 **Soft Jazz Lounge & 432 Hz Audio Studio:**
-  - Four procedural Web Audio soft-jazz tracks (*Midnight Rhodes, Velvet Lounge, Rainy Café, Autumn Bossa*) paired with 4 switchable SFX packs (*Crystal Marimba, Warm Lo-Fi, Retro 8-Bit, Zen Bowls*) and independent volume sliders.
+  - Four procedural Web Audio soft-jazz tracks (*Midnight Rhodes* `64 BPM`, *Velvet Lounge* `58 BPM`, *Rainy Café* `62 BPM`, *Autumn Bossa* `74 BPM`) paired with 4 switchable 432 Hz SFX packs (*Crystal Marimba, Warm Lo-Fi, Retro 8-Bit, Zen Bowls*) and independent volume sliders.
 - 🏆 **81 Achievements, 3-Tier Daily Quests, Weekly Gauntlet & Analytics:**
-  - Track 81 tiered achievements, complete rerollable Daily Quests, climb a rotating **Weekly 3-Stage Gauntlet**, inspect runs frame-by-frame in the **Move Analyzer & Replay Modal**, view **Recharts Career Stats**, and export **PNG Victory Cards**.
-- 📱 **Native Offline Android APK Shell (`android/`):**
-  - Lightweight Kotlin `ComponentActivity` + `WebViewAssetLoader` serving Vite bundles over `https://appassets.androidplatform.net/` with zero `INTERNET` permission, MediaStore PNG export (`AndroidBridge.savePng`), merge haptics (`VIBRATE`), and Android 14 back-gesture navigation.
+  - Unlock **81 achievements**, complete rerollable **Daily Quests**, survive the **Weekly 3-Stage Gauntlet**, inspect moves frame-by-frame in the **Move Analyzer & Replay Modal**, track stats with **Recharts Career Analytics**, and download **PNG Victory Cards**.
 
 ---
 
@@ -62,7 +60,7 @@ Rather than relying on remote media servers or paid backends, the entire applica
 
 ### 🎷 Soft Jazz Lounge & 432 Hz Audio Studio
 ![Soft Jazz Audio Studio Popover](Image/AudioStudio.png)
-> **Audio Studio Popover**: Real-time Web Audio synthesizer offering four smooth jazz lounge grooves (*Midnight Rhodes, Velvet Lounge, Rainy Café, Autumn Bossa*), four 432 Hz SFX synth packs, and live Music/SFX volume sliders.
+> **Audio Studio Popover**: Real-time Web Audio synthesizer offering four smooth jazz lounge grooves (*Midnight Rhodes, Velvet Lounge, Rainy Café, Autumn Bossa*), four 432 Hz SFX synth packs, and independent Music/SFX volume sliders.
 
 ### 🗺️ World Map & 75-Level Boss Campaign
 ![World Map and Boss Stages](Image/Maps.png)
@@ -95,84 +93,67 @@ Rather than relying on remote media servers or paid backends, the entire applica
 
 ```mermaid
 flowchart TD
-    subgraph Client_Layer ["Client UI Layer (React 18 + Tailwind CSS v4)"]
-        Nav["🧭 AppNav & Mobile Dock"] --> Sections["📱 7 Platform Sections (Game, Maps, Studio, Shop, Skills, Daily, Gauntlet)"]
-        Sections --> BoardUI["🧩 Board & Tile Renderer (17 Skins + Canvas Particles)"]
-        Sections --> AudioUI["🎷 Audio Studio & HowToPlay Popovers"]
+    subgraph Client_Layer ["Client UI Layer"]
+        Nav["AppNav and Mobile Dock"] --> Sections["7 Dedicated Platform Sections"]
+        Sections --> BoardUI["Board and Tile Renderer"]
+        Sections --> AudioUI["Audio Studio Popover"]
     end
 
-    subgraph Engine_Layer ["Core Game, Meta & Audio Engines (TypeScript)"]
-        Logic["⚙️ Pure Grid Engine (logic.ts: Slide, Merge, Portals, Conveyors, Bombs)"]
-        Meta["🧬 Progression Hooks (Campaign, Skills, Companions, Quests, 81 Achievements, Vault)"]
-        Audio["🎹 Web Audio Synthesizers (useMusic.ts & useSounds.ts)"]
-        Worker["🧠 AI Hint Web Worker (aiHint.worker.ts + aiHeuristic.ts)"]
+    subgraph Engine_Layer ["Core Game and Audio Engines"]
+        Logic["Grid Physics and Special Tiles Engine"]
+        Meta["Campaign, Skills, Companions and Vault Hooks"]
+        Audio["Web Audio Soft Jazz and 432 Hz Synth"]
+        Worker["AI Hint Web Worker"]
     end
 
-    subgraph Persistence_Runtime ["Storage & Runtime Environments"]
-        LS["💾 LocalStorage Save State (Zero Required Backend)"]
-        Android["🤖 Native Android APK (Kotlin + WebViewAssetLoader + MediaStore PNG Bridge)"]
+    subgraph Storage_Layer ["Client Persistence"]
+        LS["Browser LocalStorage"]
     end
 
-    BoardUI -->|"Swipe / Key / Tool Events"| Logic
-    BoardUI -->|"Async Best Move"| Worker
-    Logic -->|"Merge & Clear Events"| Meta
-    Logic -->|"Note & Chord Triggers"| Audio
-    Meta --> LS
-    Client_Layer -->|"Offline Bundle (dist/public)"| Android
+    BoardUI -->|"Swipe or Key Input"| Logic
+    BoardUI -->|"Evaluate Board"| Worker
+    Logic -->|"Merges and Cleared Levels"| Meta
+    Logic -->|"Audio Triggers"| Audio
+    Meta -->|"Save Progress"| LS
 ```
 
 ---
 
 ## 🚀 Step-by-Step Implementation & Setup Guide
 
-Anyone downloading or cloning this repository can run the full web platform locally in under 2 minutes with zero external API keys.
+Anyone downloading the ZIP or cloning this repository can run the full web application locally with zero external API keys.
 
 ### Step 1: Prerequisites
-- **[Node.js](https://nodejs.org/)** `v18.0.0` or higher (tested with `npm`)
+- **[Node.js](https://nodejs.org/)** `v18.0.0` or higher (`npm` included)
 - **Git** (optional if downloading the repository ZIP)
-- **For Android APK builds only:** JDK 17+ / JDK 21 and Android SDK (`platforms/android-36`, `build-tools/36.0.0`)
 
 ### Step 2: Clone or Extract the Repository
 ```bash
 git clone https://github.com/SriniwasAwasthi/color-puzzle-2024.git
 cd color-puzzle-2024
 ```
-*(Or download the ZIP from GitHub, extract it, and open a terminal inside the project folder.)*
+*(Or download the ZIP from GitHub, extract it, and open a terminal inside the project directory.)*
 
 ### Step 3: API Keys & Environment Variables
-- **No API keys are required.** The entire game, AI Coach, Soft Jazz synthesizer, and progression system work 100% locally offline.
-- Optional cloud sync (`src/lib/database.ts`) is automatically inactive unless you choose to define `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in a `.env.local` file.
+- **No API keys are required.** All game modes, AI Hints, Soft Jazz synthesis, and local progression run completely client-side.
+- Optional Supabase sync (`src/lib/database.ts`) stays inactive unless you choose to define `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in a `.env.local` file.
 
 ### Step 4: Install Dependencies
 ```bash
 npm install
 ```
 
-### Step 5: Launch the Web Application
-- **Development Server (Hot Reload, LAN accessible):**
+### Step 5: Launch the Application
+- **Development Server (Hot Reload, accessible on local network):**
   ```bash
   npm run dev
   ```
-  Open `http://localhost:5173/` in your browser (or your machine's LAN IP from a phone on the same Wi-Fi).
-- **Production Build & Preview:**
+  Open `http://localhost:5173/` in your browser.
+- **Production Build & Local Preview:**
   ```bash
   npm run build
   npm run serve
   ```
-
-### Step 6: Build the Offline Android APK (Optional)
-1. Build the production web assets and copy them into the Android assets directory:
-   ```bash
-   npm run build
-   ```
-   Copy everything inside `dist/public/` into `android/app/src/main/assets/`.
-2. *(Optional)* Configure `android/local.properties` with your `sdk.dir` path and `android/keystore.properties` if signing with a custom release keystore (falls back cleanly to Android debug signing if omitted).
-3. Compile the APK from inside `android/`:
-   ```bash
-   cd android
-   ./gradlew assembleRelease
-   ```
-   Output APK path: `android/app/build/outputs/apk/release/app-release.apk`.
 
 ---
 
@@ -180,13 +161,13 @@ npm install
 
 1. **Core Controls:**
    - **Desktop:** Use `Arrow Keys` or `W / A / S / D` to slide tiles, and `Ctrl+Z` (or **⟲ Undo**) to step back.
-   - **Mobile / Touch:** Swipe anywhere on the board in any direction; tap the bottom dock to jump across sections.
-2. **Audio Studio:** Tap **🎵** in the header to pick a Soft Jazz track, switch SFX synth packs, or adjust Music/SFX sliders (or **🔊 / 🔇** to mute).
+   - **Touch / Mobile:** Swipe anywhere on the board in any direction; use the bottom navigation bar to switch sections.
+2. **Audio Studio:** Click **🎵** in the top bar to select any of the 4 Soft Jazz tracks, switch 432 Hz SFX synth packs, or adjust Music and SFX volume sliders (or **🔊 / 🔇** to mute).
 3. **Campaign Bosses & Special Tiles:**
    - Merge into adjacent **❄️ Frozen** tiles or use **🔥 Thaw** to unlock ice.
    - Merge **💣 Countdown Bombs** with matching tiles (or **🦎 Prism Wildcards**) before the counter hits `0`; upgrade **Bomb Defusal Kit** in **Skills** for `+1` extra fuse turn per level.
    - Trigger merges on **🎯 Weak-Point** cells during Boss fights to deal **3× Critical Damage**.
-4. **Victory Cards & Replay Analysis:** After any finished run, tap **📊 Analyze Run** to scrub through moves and peak turning points, or **🖼️ PNG Card** to save a shareable summary graphic.
+4. **Victory Cards & Replay Analysis:** After any finished run, tap **📊 Analyze Run** to scrub through recorded moves and turning points, or **🖼️ PNG Card** to export a shareable summary image.
 
 ---
 
@@ -194,15 +175,7 @@ npm install
 
 ```text
 color-puzzle-2024/
-├── android/                        # Native Kotlin Android WebView wrapper (API 24–36)
-│   ├── app/
-│   │   ├── build.gradle.kts        # Android Gradle config + WebKit asset loader dependency
-│   │   └── src/main/
-│   │       ├── AndroidManifest.xml # Portrait lock, VIBRATE-only permission
-│   │       ├── kotlin/.../MainActivity.kt  # WebViewAssetLoader, MediaStore PNG bridge, Back handler
-│   │       └── res/                # Dark AMOLED theme & Cyber Arcade adaptive launcher icons
-│   └── gradle/libs.versions.toml   # Gradle version catalog
-├── Image/                          # Showcase screenshots used in README.md
+├── Image/                          # Showcase screenshots displayed in README.md
 ├── public/                         # PWA manifest, favicon.svg, offline service worker
 ├── src/
 │   ├── components/
@@ -222,7 +195,7 @@ color-puzzle-2024/
 │   ├── game/
 │   │   ├── achievements.ts         # 81 achievement definitions & progress persistence
 │   │   ├── aiHeuristic.ts          # Heuristic evaluator powering Hints & Rival Ghost
-│   │   ├── companions.ts           # 5 collectible Grid Companions & ultimates
+│   │   ├── companions.ts           # 4 collectible Grid Companions & ultimates
 │   │   ├── cosmetics.ts            # 17 Tile Skins & 4 Particle FX themes
 │   │   ├── levels.ts               # 75 Campaign stages & 8 Boss configurations
 │   │   ├── logic.ts                # Core grid engine (slides, merges, special tiles, mutators)
@@ -232,9 +205,9 @@ color-puzzle-2024/
 │   ├── pages/Game.tsx              # Main orchestrator connecting board, sections & modals
 │   ├── utils/
 │   │   ├── seededRandom.ts         # Deterministic daily/gauntlet PRNG & ghost encoder
-│   │   └── victoryCard.ts          # Canvas Victory/Run PNG generator + AndroidBridge hook
+│   │   └── victoryCard.ts          # Canvas Victory/Run PNG generator
 │   └── workers/aiHint.worker.ts    # Off-thread Web Worker for AI Hint evaluation
-├── index.html                      # Mobile viewport-fit=cover setup & entry HTML
+├── index.html                      # Responsive viewport setup & entry HTML
 ├── package.json                    # Scripts and dependencies
 ├── tsconfig.json                   # Strict TypeScript compiler config
 └── vite.config.ts                  # Vite bundler & Tailwind v4 configuration
@@ -247,21 +220,18 @@ color-puzzle-2024/
 - **Frontend / Client:** [React 18](https://react.dev/), [TypeScript 5](https://www.typescriptlang.org/), [Tailwind CSS v4](https://tailwindcss.com/), [Lucide React](https://lucide.dev/), [Recharts](https://recharts.org/)
 - **Game Audio & Physics:** Pure Web Audio API (Soft Jazz Lounge & 432 Hz Synth Packs), HTML5 Canvas Particles, Web Workers (`aiHint.worker.ts`)
 - **Database & Persistence:** Client-side `localStorage` (offline-first, zero required external backend; optional Supabase adapter in `src/lib/database.ts`)
-- **Mobile Native Wrapper:** Kotlin + AndroidX Core / Activity / WebKit (`WebViewAssetLoader`), Gradle (`compileSdk 36`, `minSdk 24`, `targetSdk 35`)
 - **Bundler & Tooling:** [Vite 5](https://vite.dev/)
 
 ---
 
 ## 🧪 Verification & Testing
 
-Run TypeScript static type validation and build the production web bundle:
+Run TypeScript type checking and build the production web bundle:
 
 ```bash
 npm run typecheck
 npm run build
 ```
-
-*(For Android release packaging inside `android/`, run `./gradlew assembleRelease --no-daemon`.)*
 
 ---
 
@@ -293,5 +263,5 @@ This project is licensed under the **MIT License** — see the [`LICENSE`](LICEN
 - 📧 **Email:** [sriawasthi164@gmail.com](mailto:sriawasthi164@gmail.com)
 
 <div align="center">
-  <sub>Crafted with passion by <b>Sriniwas Awasthi</b> • Built with React, TypeScript, Web Audio API & Kotlin</sub>
+  <sub>Crafted with passion by <b>Sriniwas Awasthi</b> • Built with React, TypeScript & Web Audio API</sub>
 </div>
