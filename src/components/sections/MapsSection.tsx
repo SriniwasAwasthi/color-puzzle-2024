@@ -45,18 +45,18 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
   const textMuted = isDark ? "#7d74a8" : "#8b83b0";
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
       {/* Campaign Progress Hero Card */}
       <div
-        className="rounded-3xl p-4 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+        className="rounded-3xl p-5 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         style={{ background: cardBg, borderColor: borderCol }}
       >
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-pink-400">
+          <div className="text-[11px] font-black uppercase tracking-widest text-pink-400">
             Campaign Progression
           </div>
           <h2
-            className="text-xl sm:text-3xl font-black tracking-tight mt-0.5"
+            className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5"
             style={{
               background: "linear-gradient(135deg, #6C63FF 0%, #EC4899 60%, #f59e0b 100%)",
               WebkitBackgroundClip: "text",
@@ -66,11 +66,11 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
           >
             World Map & Boss Stages
           </h2>
-          <p className="text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
+          <p className="text-xs mt-1" style={{ color: textMuted }}>
             {completedLevels.length} / {CAMPAIGN_LEVELS.length} Levels Cleared · {bossesDefeated}/{totalBosses} Bosses Defeated
           </p>
 
-          <div className="w-full h-2 sm:h-2.5 rounded-full bg-black/20 dark:bg-white/10 mt-2.5 sm:mt-3 overflow-hidden">
+          <div className="w-full h-2.5 rounded-full bg-black/20 dark:bg-white/10 mt-3 overflow-hidden">
             <div
               className="h-full bg-gradient-to-r from-indigo-500 via-pink-500 to-amber-500 transition-all duration-300"
               style={{
@@ -82,7 +82,7 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
 
         <button
           onClick={() => onSelectLevel(nextUnlockedId)}
-          className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl text-xs sm:text-sm font-black text-white shrink-0 transition-all hover:scale-105 active:scale-95 shadow-lg"
+          className="px-5 py-3 rounded-2xl text-sm font-black text-white shrink-0 transition-all hover:scale-105 active:scale-95 shadow-lg"
           style={{
             background: "linear-gradient(135deg, #10b981, #059669)",
             boxShadow: "0 6px 24px rgba(16,185,129,0.35)",
@@ -93,20 +93,20 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
       </div>
 
       {/* Chapter Filters */}
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
         {(
           [
-            { id: "all", label: "All (75)", full: "All (1–75)" },
-            { id: "ch1", label: "Ch.1 · 1–25", full: "Ch.1 Sanctuary (1–25)" },
-            { id: "ch2", label: "Ch.2 · 26–50", full: "Ch.2 Ascension (26–50)" },
-            { id: "ch3", label: "Ch.3 · 51–75", full: "Ch.3 Infinity (51–75)" },
-            { id: "bosses", label: "👑 Bosses", full: "👑 Bosses Only" },
+            { id: "all", label: "All (1–75)" },
+            { id: "ch1", label: "Ch.1 Sanctuary (1–25)" },
+            { id: "ch2", label: "Ch.2 Ascension (26–50)" },
+            { id: "ch3", label: "Ch.3 Infinity (51–75)" },
+            { id: "bosses", label: "👑 Bosses Only" },
           ] as const
         ).map((tab) => (
           <button
             key={tab.id}
             onClick={() => setFilter(tab.id)}
-            className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all border shrink-0 active:scale-95"
+            className="px-3.5 py-2 rounded-xl text-xs font-black transition-all border shrink-0 active:scale-95"
             style={{
               background:
                 filter === tab.id
@@ -116,14 +116,13 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
               color: filter === tab.id ? "#fff" : textAccent,
             }}
           >
-            <span className="sm:hidden">{tab.label}</span>
-            <span className="hidden sm:inline">{tab.full}</span>
+            {tab.label}
           </button>
         ))}
       </div>
 
       {/* Winding Progression Path / Stage Grid */}
-      <div className="relative flex flex-col items-center gap-3 sm:gap-5 py-1 sm:py-2">
+      <div className="relative flex flex-col items-center gap-5 py-2">
         <div
           className="hidden sm:block absolute top-6 bottom-6 w-1 rounded-full opacity-25 pointer-events-none"
           style={{
@@ -156,7 +155,7 @@ export function MapsSection({ completedLevels, onSelectLevel }: MapsSectionProps
               <button
                 disabled={!unlocked}
                 onClick={() => onSelectLevel(lvl.id)}
-                className={`w-full p-3 sm:p-4 rounded-2xl border flex items-center gap-3 sm:gap-3.5 text-left transition-all active:scale-[0.99] ${
+                className={`w-full p-4 rounded-2xl border flex items-center gap-3.5 text-left transition-all ${
                   unlocked
                     ? "hover:scale-[1.02] cursor-pointer shadow-lg"
                     : "opacity-50 cursor-not-allowed"

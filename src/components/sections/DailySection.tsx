@@ -68,10 +68,10 @@ export function DailySection({
   const textMuted = isDark ? "#7d74a8" : "#8b83b0";
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
       {/* Today's Seeded Daily Challenge Card */}
       <div
-        className="rounded-3xl p-4 sm:p-6 border flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
+        className="rounded-3xl p-5 sm:p-6 border flex flex-col md:flex-row md:items-center justify-between gap-4"
         style={{
           background: isDark
             ? "linear-gradient(135deg, rgba(245,158,11,0.14), rgba(26,25,48,0.94))"
@@ -81,30 +81,30 @@ export function DailySection({
       >
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-500">
-              📅 Daily · {getDailyDateKey().replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")}
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-500">
+              📅 Seeded Daily Puzzle · {getDailyDateKey().replace(/(\d{4})(\d{2})(\d{2})/, "$1-$2-$3")}
             </span>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-orange-500/20 text-orange-400">
-              🔥 Streak: {dailyStreak}d
+              🔥 Streak: {dailyStreak} day{dailyStreak === 1 ? "" : "s"}
             </span>
           </div>
           <h2
-            className="text-xl sm:text-3xl font-black tracking-tight mt-0.5 sm:mt-1"
+            className="text-2xl sm:text-3xl font-black tracking-tight mt-1"
             style={{ color: isDark ? "#fff" : "#1e1b4b" }}
           >
             Daily Challenge & Rewards
           </h2>
-          <p className="text-[11px] sm:text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
+          <p className="text-xs mt-1" style={{ color: textMuted }}>
             {dailyDone
-              ? `Completed today! Score: ${dailyRecord?.score.toLocaleString()} · Moves: ${dailyRecord?.moves} · Top: ${dailyRecord?.highestTile}`
-              : "Same daily seeded board for everyone. Race the AI Rival Ghost!"}
+              ? `Completed today! Score: ${dailyRecord?.score.toLocaleString()} · Moves: ${dailyRecord?.moves} · Top Tile: ${dailyRecord?.highestTile}`
+              : "Everyone gets the exact same seeded spawn stream today. Race the AI Rival Ghost or challenge friends!"}
           </p>
         </div>
 
-        <div className="grid grid-cols-[auto_1fr] sm:flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2 flex-wrap shrink-0">
           <button
             onClick={onToggleDailyGhost}
-            className="px-3.5 py-2 sm:py-2.5 rounded-xl text-xs font-black border active:scale-95"
+            className="px-3.5 py-2.5 rounded-xl text-xs font-black border"
             style={{
               background: showDailyGhost ? "rgba(108,99,255,0.2)" : "transparent",
               borderColor: borderCol,
@@ -115,7 +115,7 @@ export function DailySection({
           </button>
           <button
             onClick={onPlayDaily}
-            className="px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs font-black text-black shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="px-5 py-2.5 rounded-xl text-xs font-black text-black shadow-lg transition-all hover:scale-105"
             style={{ background: "linear-gradient(135deg, #ffd700, #f59e0b)" }}
           >
             {dailyDone ? "View Daily Board" : "▶ Play Today's Daily"}
@@ -124,11 +124,11 @@ export function DailySection({
       </div>
 
       {/* Daily Mystery Box + Streak Summary & 3-Tier Daily Quests */}
-      <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-3.5 sm:gap-5 items-stretch">
-        <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.4fr] gap-5 items-stretch">
+        <div className="flex flex-col gap-4">
           {/* Daily Free Box */}
           <div
-            className="rounded-3xl p-4 sm:p-5 border flex flex-col gap-2.5 sm:gap-3.5"
+            className="rounded-3xl p-5 border flex flex-col gap-3.5"
             style={{
               background: isDailyBoxReady
                 ? "linear-gradient(135deg, rgba(236,72,153,0.18), rgba(245,158,11,0.15))"
@@ -136,66 +136,65 @@ export function DailySection({
               borderColor: isDailyBoxReady ? "#f59e0b" : borderCol,
             }}
           >
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <span className={`text-3xl sm:text-4xl shrink-0 ${isDailyBoxReady ? "animate-bounce" : "opacity-60"}`}>🎁</span>
-                <div className="min-w-0">
-                  <div className="text-sm font-black truncate" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
-                    Daily Mystery Box
-                  </div>
-                  <div className="text-[11px]" style={{ color: textMuted }}>
-                    {isDailyBoxReady ? "Free daily crate ready!" : "Already claimed today"}
-                  </div>
+            <div className="flex items-center gap-3">
+              <span className={`text-4xl ${isDailyBoxReady ? "animate-bounce" : "opacity-60"}`}>🎁</span>
+              <div>
+                <div className="text-sm font-black" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
+                  Daily Mystery Box
+                </div>
+                <div className="text-[11px]" style={{ color: textMuted }}>
+                  {isDailyBoxReady ? "Your free daily crate is ready!" : "Already claimed today"}
                 </div>
               </div>
-              <button
-                disabled={!isDailyBoxReady}
-                onClick={onOpenDailyBox}
-                className="lg:hidden px-3.5 py-2 rounded-xl text-[11px] font-black text-white disabled:opacity-35 shrink-0 active:scale-95"
-                style={{ background: "linear-gradient(135deg, #f59e0b, #ec4899)" }}
-              >
-                {isDailyBoxReady ? "Open 🎁" : "Claimed ✓"}
-              </button>
             </div>
-            <p className="hidden sm:block text-xs leading-relaxed" style={{ color: textMuted }}>
+            <p className="text-xs leading-relaxed" style={{ color: textMuted }}>
               Contains coins, Hammer/Swapper/Thaw tools, and a chance at Mythic Skins or Particle FX!
             </p>
             <button
               disabled={!isDailyBoxReady}
               onClick={onOpenDailyBox}
-              className="hidden lg:block w-full py-2.5 rounded-xl text-xs font-black text-white disabled:opacity-35 transition-all hover:scale-[1.02]"
+              className="w-full py-2.5 rounded-xl text-xs font-black text-white disabled:opacity-35 transition-all hover:scale-[1.02]"
               style={{ background: "linear-gradient(135deg, #f59e0b, #ec4899)" }}
             >
               {isDailyBoxReady ? "🎁 Open Daily Box" : "Claimed Today ✓"}
             </button>
           </div>
 
-          {/* Daily Streak & All-Clear Status Card */}
+          {/* Daily Streak & All-Clear Status Card (fills left column cleanly) */}
           <div
-            className="rounded-3xl p-4 sm:p-5 border flex-1 flex flex-col justify-between gap-2.5 sm:gap-3"
+            className="rounded-3xl p-5 border flex-1 flex flex-col justify-between gap-3"
             style={{ background: cardBg, borderColor: borderCol }}
           >
+            <div>
+              <div className="text-[10px] font-black uppercase tracking-widest text-indigo-400">
+                Daily Progress & Perks
+              </div>
+              <div className="text-sm font-black mt-1" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
+                Streak & Quest Multiplier
+              </div>
+            </div>
+
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="p-2.5 sm:p-3 rounded-2xl border text-center" style={{ background: isDark ? "rgba(0,0,0,0.22)" : "rgba(108,99,255,0.04)", borderColor: borderCol }}>
+              <div className="p-3 rounded-2xl border text-center" style={{ background: isDark ? "rgba(0,0,0,0.22)" : "rgba(108,99,255,0.04)", borderColor: borderCol }}>
                 <div className="text-[10px] font-bold uppercase" style={{ color: textMuted }}>
                   Daily Streak
                 </div>
-                <div className="text-base sm:text-lg font-black text-orange-400 mt-0.5">
+                <div className="text-lg font-black text-orange-400 mt-0.5">
                   🔥 {dailyStreak}d
                 </div>
               </div>
-              <div className="p-2.5 sm:p-3 rounded-2xl border text-center" style={{ background: isDark ? "rgba(0,0,0,0.22)" : "rgba(108,99,255,0.04)", borderColor: borderCol }}>
+              <div className="p-3 rounded-2xl border text-center" style={{ background: isDark ? "rgba(0,0,0,0.22)" : "rgba(108,99,255,0.04)", borderColor: borderCol }}>
                 <div className="text-[10px] font-bold uppercase" style={{ color: textMuted }}>
                   All-Clear Bonus
                 </div>
-                <div className="text-base sm:text-lg font-black text-amber-500 mt-0.5">
+                <div className="text-lg font-black text-amber-500 mt-0.5">
                   +{ALL_CLEAR_BONUS} 🪙
                 </div>
               </div>
             </div>
 
             <p className="text-[11px] leading-relaxed" style={{ color: textMuted }}>
-              Claim all 3 daily quests for +{ALL_CLEAR_BONUS} 🪙! Winning today&apos;s Daily drops a Victory Box.
+              Complete & claim all 3 daily quests to unlock the All-Clear Bonus chest! Winning Today&apos;s Daily Puzzle also drops a Victory Mystery Box.
             </p>
           </div>
         </div>

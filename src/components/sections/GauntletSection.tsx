@@ -59,10 +59,10 @@ export function GauntletSection({
   ];
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
       {/* Competitive Arena Hero */}
       <div
-        className="rounded-3xl p-4 sm:p-6 border flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4"
+        className="rounded-3xl p-5 sm:p-6 border flex flex-col md:flex-row md:items-center justify-between gap-4"
         style={{
           background: isDark
             ? "linear-gradient(135deg, rgba(236,72,153,0.18), rgba(26,25,48,0.95))"
@@ -71,11 +71,11 @@ export function GauntletSection({
         }}
       >
         <div>
-          <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-pink-400">
-            🏟️ Arena · {weekKey} (Resets Every Monday)
+          <div className="text-[11px] font-black uppercase tracking-widest text-pink-400">
+            🏟️ Competitive Challenge Arena · {weekKey} (Refreshes Every Monday)
           </div>
           <h2
-            className="text-xl sm:text-3xl font-black tracking-tight mt-0.5"
+            className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5"
             style={{
               background: "linear-gradient(135deg, #EC4899 0%, #f59e0b 55%, #6C63FF 100%)",
               WebkitBackgroundClip: "text",
@@ -85,14 +85,14 @@ export function GauntletSection({
           >
             Weekly 3-Stage Gauntlet
           </h2>
-          <p className="text-[11px] sm:text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
-            Survive 3 escalating rounds back-to-back while carrying over Coins & Power-Ups! Clear Stage 3 for the Trophy Box.
+          <p className="text-xs mt-1" style={{ color: textMuted }}>
+            Survive 3 escalating rounds back-to-back while carrying over your Coins & Power-Ups! Clear Stage 3 for the Gauntlet Trophy Mystery Box.
           </p>
         </div>
 
         <button
           onClick={() => onStartGauntlet(isGauntletActive ? currentStage : 0)}
-          className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-2xl text-xs sm:text-sm font-black text-white shrink-0 transition-all hover:scale-105 active:scale-95 shadow-lg"
+          className="px-6 py-3 rounded-2xl text-sm font-black text-white shrink-0 transition-all hover:scale-105 shadow-lg"
           style={{
             background: "linear-gradient(135deg, #EC4899, #f59e0b)",
             boxShadow: "0 6px 24px rgba(236,72,153,0.35)",
@@ -103,14 +103,14 @@ export function GauntletSection({
       </div>
 
       {/* 3-Stage Progression Ladder */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {stages.map((st, idx) => {
           const isCurrent = isGauntletActive && idx === currentStage;
           const isCleared = isGauntletActive && idx < currentStage;
           return (
             <div
               key={st.id}
-              className="p-4 sm:p-5 rounded-3xl border flex flex-col justify-between gap-2.5 sm:gap-3"
+              className="p-5 rounded-3xl border flex flex-col justify-between gap-3"
               style={{
                 background: cardBg,
                 borderColor: isCurrent ? "#EC4899" : isCleared ? "#10b981" : borderCol,

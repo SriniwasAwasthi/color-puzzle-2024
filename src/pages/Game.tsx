@@ -109,9 +109,7 @@ export function Game() {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showAnalyzer, setShowAnalyzer] = useState(false);
   const [showStats, setShowStats] = useState(false);
-  const [showSettingsPanel, setShowSettingsPanel] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth >= 640 : true
-  );
+  const [showSettingsPanel, setShowSettingsPanel] = useState(true);
 
   const [mode, setMode] = useState<Mode>("free");
   const [gridSize, setGridSize] = useState(4);
@@ -986,9 +984,9 @@ export function Game() {
 
         {/* 1. GAME SECTION — Focused Playable Puzzle Interface */}
         {activeSection === "game" && (
-          <div className="w-full max-w-md mx-auto px-3 sm:px-4 pt-2.5 sm:pt-5 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col items-center animate-fade-in">
+          <div className="w-full max-w-md mx-auto px-3 sm:px-4 pt-3 sm:pt-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col items-center animate-fade-in">
             {/* Score & Controls Header */}
-            <div className="w-full flex items-center justify-between gap-1.5 sm:gap-2 mb-2 sm:mb-3">
+            <div className="w-full flex items-center justify-between gap-1.5 sm:gap-2 mb-2.5 sm:mb-3">
               <div className="flex items-center gap-1 sm:gap-1.5">
                 <button
                   onClick={() => resetGame()}
@@ -1053,7 +1051,7 @@ export function Game() {
 
             {/* Active Mode / Level Banner */}
             <div
-              className="w-full mb-2 sm:mb-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl flex items-center gap-2.5 sm:gap-3 border"
+              className="w-full mb-2.5 sm:mb-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl flex items-center gap-2.5 sm:gap-3 border"
               style={{ background: bannerBg, borderColor: bannerBorder }}
             >
               <div
@@ -1134,18 +1132,7 @@ export function Game() {
                     <div className="text-[10px] mt-0.5 flex items-center gap-1.5" style={{ color: textMuted }}>
                       <span>{moveCount} moves</span>
                       <span>·</span>
-                      <button
-                        type="button"
-                        onClick={() => setShowSettingsPanel((s) => !s)}
-                        className="underline decoration-dotted font-bold"
-                        style={{ color: textAccent }}
-                      >
-                        {gridSize}×{gridSize}
-                        {obstacleCount > 0 ? ` · ${obstacleCount}🪨` : ""}
-                        {mutator !== "none" ? ` · ${mutator}` : ""}
-                      </button>
-                      <span className="hidden sm:inline">·</span>
-                      <span className="hidden sm:inline">{muted ? "Music muted" : `${currentTrack.emoji} ${currentTrack.name}`}</span>
+                      <span>{muted ? "Music muted" : `${currentTrack.emoji} ${currentTrack.name}`}</span>
                     </div>
                   </>
                 )}

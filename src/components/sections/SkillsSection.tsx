@@ -24,49 +24,34 @@ export function SkillsSection({
   const textMuted = isDark ? "#7d74a8" : "#8b83b0";
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
       {/* Header */}
       <div
-        className="rounded-3xl p-4 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+        className="rounded-3xl p-5 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         style={{ background: cardBg, borderColor: borderCol }}
       >
-        <div className="flex items-start justify-between gap-2 sm:block">
-          <div className="min-w-0">
-            <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-indigo-400">
-              Meta-Progression
-            </div>
-            <h2
-              className="text-xl sm:text-3xl font-black tracking-tight mt-0.5"
-              style={{
-                background: "linear-gradient(135deg, #3b82f6 0%, #6C63FF 50%, #EC4899 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Skills & Abilities Lab
-            </h2>
-            <p className="text-[11px] sm:text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
-              Invest coins into permanent passive upgrades across every mode.
-            </p>
+        <div>
+          <div className="text-[11px] font-black uppercase tracking-widest text-indigo-400">
+            Meta-Progression
           </div>
-
-          <div
-            className="sm:hidden px-3 py-1.5 rounded-xl border flex items-center gap-1.5 shrink-0"
+          <h2
+            className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5"
             style={{
-              background: isDark ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.08)",
-              borderColor: "rgba(245,158,11,0.35)",
+              background: "linear-gradient(135deg, #3b82f6 0%, #6C63FF 50%, #EC4899 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
             }}
           >
-            <span className="text-base">🪙</span>
-            <span className="text-sm font-black text-amber-500 tabular-nums">
-              {coins.toLocaleString()}
-            </span>
-          </div>
+            Skills & Abilities Lab
+          </h2>
+          <p className="text-xs mt-1" style={{ color: textMuted }}>
+            Invest coins into permanent passive upgrades that apply across every game mode.
+          </p>
         </div>
 
         <div
-          className="hidden sm:flex px-4 py-3 rounded-2xl border items-center gap-2.5 shrink-0"
+          className="px-4 py-3 rounded-2xl border flex items-center gap-2.5 shrink-0"
           style={{
             background: isDark ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.08)",
             borderColor: "rgba(245,158,11,0.35)",
@@ -85,7 +70,7 @@ export function SkillsSection({
       </div>
 
       {/* Active Stat Bonuses Summary */}
-      <div className="grid grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         {[
           { label: "Undo Vault", val: `${modifiers.undoLimit} moves` },
           { label: "4-Tile Rate", val: `${Math.round(modifiers.fourTileChance * 100)}%` },
@@ -96,13 +81,13 @@ export function SkillsSection({
         ].map((stat) => (
           <div
             key={stat.label}
-            className="p-2 sm:p-3 rounded-2xl border text-center"
+            className="p-3 rounded-2xl border text-center"
             style={{ background: cardBg, borderColor: borderCol }}
           >
-            <div className="text-[9px] sm:text-[10px] font-bold uppercase opacity-70 truncate" style={{ color: textMuted }}>
+            <div className="text-[10px] font-bold uppercase opacity-70" style={{ color: textMuted }}>
               {stat.label}
             </div>
-            <div className="text-xs sm:text-sm font-black mt-0.5 text-emerald-400">{stat.val}</div>
+            <div className="text-sm font-black mt-0.5 text-emerald-400">{stat.val}</div>
           </div>
         ))}
       </div>

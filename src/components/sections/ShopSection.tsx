@@ -100,49 +100,34 @@ export function ShopSection({
   const vaultBadge = queuedBoxes.length + (isDailyBoxReady ? 1 : 0);
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
+    <div className="w-full max-w-4xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
       {/* Store Banner */}
       <div
-        className="rounded-3xl p-4 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
+        className="rounded-3xl p-5 sm:p-6 border flex flex-col sm:flex-row sm:items-center justify-between gap-4"
         style={{ background: cardBg, borderColor: borderCol }}
       >
-        <div className="flex items-start justify-between gap-2 sm:block">
-          <div className="min-w-0">
-            <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-amber-400">
-              Cyber Arcade Armory
-            </div>
-            <h2
-              className="text-xl sm:text-3xl font-black tracking-tight mt-0.5"
-              style={{
-                background: "linear-gradient(135deg, #ffd700 0%, #EC4899 55%, #6C63FF 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Shop & Mystery Vault
-            </h2>
-            <p className="text-[11px] sm:text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
-              Tools, tile skins, merge FX, companions & Mystery Boxes.
-            </p>
+        <div>
+          <div className="text-[11px] font-black uppercase tracking-widest text-amber-400">
+            Cyber Arcade Armory
           </div>
-
-          <div
-            className="sm:hidden px-3 py-1.5 rounded-xl border flex items-center gap-1.5 shrink-0"
+          <h2
+            className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5"
             style={{
-              background: isDark ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.08)",
-              borderColor: "rgba(245,158,11,0.35)",
+              background: "linear-gradient(135deg, #ffd700 0%, #EC4899 55%, #6C63FF 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
             }}
           >
-            <span className="text-base">🪙</span>
-            <span className="text-sm font-black text-amber-500 tabular-nums">
-              {coins.toLocaleString()}
-            </span>
-          </div>
+            Shop & Mystery Vault
+          </h2>
+          <p className="text-xs mt-1" style={{ color: textMuted }}>
+            Stock up on tactical tools, customize tile skins & FX, adopt companions, or crack Mystery Boxes.
+          </p>
         </div>
 
         <div
-          className="hidden sm:flex px-4 py-3 rounded-2xl border items-center gap-2.5 shrink-0"
+          className="px-4 py-3 rounded-2xl border flex items-center gap-2.5 shrink-0"
           style={{
             background: isDark ? "rgba(245,158,11,0.12)" : "rgba(245,158,11,0.08)",
             borderColor: "rgba(245,158,11,0.35)",
@@ -161,20 +146,20 @@ export function ShopSection({
       </div>
 
       {/* Category Tabs */}
-      <div className="flex gap-1.5 flex-wrap">
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
         {(
           [
-            { id: "powerups", short: "🛠️ Tools", label: "🛠️ Power-Ups" },
-            { id: "skins", short: "🎨 Skins", label: "🎨 Tile Skins" },
-            { id: "particles", short: "✨ FX", label: "✨ Particle FX" },
-            { id: "companions", short: "🦊 Pets", label: "🦊 Companions" },
-            { id: "vault", short: `🎁 Vault${vaultBadge > 0 ? ` (${vaultBadge})` : ""}`, label: `🎁 Mystery Vault${vaultBadge > 0 ? ` (${vaultBadge})` : ""}` },
+            { id: "powerups", label: "🛠️ Power-Ups" },
+            { id: "skins", label: "🎨 Tile Skins" },
+            { id: "particles", label: "✨ Particle FX" },
+            { id: "companions", label: "🦊 Companions" },
+            { id: "vault", label: `🎁 Mystery Vault${vaultBadge > 0 ? ` (${vaultBadge})` : ""}` },
           ] as const
         ).map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-black transition-all border shrink-0 active:scale-95"
+            className="px-3.5 py-2 rounded-xl text-xs font-black transition-all border shrink-0 active:scale-95"
             style={{
               background:
                 tab === t.id ? "linear-gradient(135deg, #6C63FF, #EC4899)" : cardBg,
@@ -182,39 +167,33 @@ export function ShopSection({
               color: tab === t.id ? "#fff" : textAccent,
             }}
           >
-            <span className="sm:hidden">{t.short}</span>
-            <span className="hidden sm:inline">{t.label}</span>
+            {t.label}
           </button>
         ))}
       </div>
 
       {/* Tab Content */}
       {tab === "powerups" && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {items.map((item) => {
             const canAfford = coins >= item.price;
             return (
               <div
                 key={item.id}
-                className="p-4 sm:p-5 rounded-3xl border flex flex-col justify-between gap-3 sm:gap-4"
+                className="p-5 rounded-3xl border flex flex-col justify-between gap-4"
                 style={{ background: cardBg, borderColor: borderCol }}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-3xl sm:text-4xl">{item.icon}</span>
-                      <h4 className="text-sm sm:text-base font-black sm:hidden" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
-                        {item.name}
-                      </h4>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-4xl">{item.icon}</span>
                     <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-400">
                       Owned: {item.owned}
                     </span>
                   </div>
-                  <h4 className="hidden sm:block text-base font-black mt-3" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
+                  <h4 className="text-base font-black mt-3" style={{ color: isDark ? "#f1efff" : "#1e1b4b" }}>
                     {item.name}
                   </h4>
-                  <p className="text-xs mt-1.5 sm:mt-1 leading-relaxed" style={{ color: textMuted }}>
+                  <p className="text-xs mt-1 leading-relaxed" style={{ color: textMuted }}>
                     {item.desc}
                   </p>
                 </div>

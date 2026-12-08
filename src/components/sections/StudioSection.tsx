@@ -150,13 +150,13 @@ export function StudioSection({
   const textMuted = isDark ? "#7d74a8" : "#8b83b0";
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-3.5 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-3.5 sm:gap-6 animate-fade-in">
-      <div className="rounded-3xl p-4 sm:p-6 border" style={{ background: cardBg, borderColor: borderCol }}>
-        <div className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-emerald-400">
+    <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-16 flex flex-col gap-4 sm:gap-6 animate-fade-in">
+      <div className="rounded-3xl p-5 sm:p-6 border" style={{ background: cardBg, borderColor: borderCol }}>
+        <div className="text-[11px] font-black uppercase tracking-widest text-emerald-400">
           Level Designer
         </div>
         <h2
-          className="text-xl sm:text-3xl font-black tracking-tight mt-0.5"
+          className="text-2xl sm:text-3xl font-black tracking-tight mt-0.5"
           style={{
             background: "linear-gradient(135deg, #10b981 0%, #06b6d4 50%, #6C63FF 100%)",
             WebkitBackgroundClip: "text",
@@ -166,23 +166,23 @@ export function StudioSection({
         >
           Puzzle Studio
         </h2>
-        <p className="text-[11px] sm:text-xs mt-0.5 sm:mt-1" style={{ color: textMuted }}>
+        <p className="text-xs mt-1" style={{ color: textMuted }}>
           Paint custom grids, hazards, bombs, crates & portals—then save to your library or play immediately.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-4 sm:gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-start">
         {/* Editor Workspace */}
         <div
-          className="rounded-3xl p-3.5 sm:p-5 border flex flex-col gap-3 sm:gap-4"
+          className="rounded-3xl p-4 sm:p-5 border flex flex-col gap-3.5 sm:gap-4"
           style={{ background: cardBg, borderColor: borderCol }}
         >
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Puzzle name"
-              className="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl text-xs font-bold border bg-transparent"
+              className="px-3 py-2 rounded-xl text-xs font-bold border bg-transparent"
               style={{ borderColor: borderCol, color: isDark ? "#fff" : "#222" }}
             />
             <select
@@ -253,12 +253,12 @@ export function StudioSection({
           </div>
 
           {/* Brush Palette */}
-          <div className="flex flex-wrap gap-1 sm:gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {BRUSHES.map((b) => (
               <button
                 key={b.id}
                 onClick={() => setBrush(b.id)}
-                className="px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl text-[10.5px] sm:text-[11px] font-black flex items-center gap-1 border transition-all active:scale-95"
+                className="px-2.5 py-1.5 rounded-xl text-[11px] font-black flex items-center gap-1 border transition-all"
                 style={{
                   background: brush === b.id ? "rgba(108,99,255,0.26)" : "transparent",
                   borderColor: brush === b.id ? "#6C63FF" : borderCol,
@@ -273,10 +273,10 @@ export function StudioSection({
 
           {/* Interactive Grid */}
           <div
-            className="rounded-2xl p-2.5 sm:p-3 mx-auto w-full max-w-[265px] sm:max-w-[330px]"
+            className="rounded-2xl p-3 mx-auto w-full max-w-[330px]"
             style={{ background: isDark ? "#0f0e22" : "#eceaf6" }}
           >
-            <div className="grid gap-1.5 sm:gap-2" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
+            <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${size}, 1fr)` }}>
               {grid.map((row, r) =>
                 row.map((cell, c) => {
                   const isPortal = portalPoints.some((p) => p.r === r && p.c === c);
@@ -303,7 +303,7 @@ export function StudioSection({
           </div>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button
               onClick={handleSave}
               className="py-2.5 rounded-xl text-xs font-black border transition-all hover:scale-[1.02] flex items-center justify-center gap-1.5"
