@@ -10,9 +10,10 @@ const ThemeContext = createContext<ThemeContextValue>({ isDark: false, toggle: (
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [isDark, setIsDark] = useState(() => {
     try {
-      return localStorage.getItem("theme") === "dark";
+      const saved = localStorage.getItem("theme");
+      return saved ? saved === "dark" : true;
     } catch {
-      return false;
+      return true;
     }
   });
 

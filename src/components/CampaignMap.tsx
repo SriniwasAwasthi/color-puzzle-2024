@@ -22,7 +22,7 @@ export function CampaignMap({ completedLevels, onSelectLevel, onClose }: Campaig
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col items-center justify-start p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-start p-4 sm:p-6 overflow-y-auto"
       style={{ background: containerBg }}
     >
       {/* Header bar */}
@@ -40,7 +40,7 @@ export function CampaignMap({ completedLevels, onSelectLevel, onClose }: Campaig
             Campaign Mode
           </h2>
           <p className="text-xs font-semibold" style={{ color: isDark ? "#6b6490" : "#b0a8d0" }}>
-            Unlock levels, earn coins, and reach the final sanctuary!
+            Conquer {CAMPAIGN_LEVELS.length} handcrafted levels, defeat bosses, and reach Infinity!
           </p>
         </div>
         <button
@@ -105,8 +105,14 @@ export function CampaignMap({ completedLevels, onSelectLevel, onClose }: Campaig
                     : "none",
                 }}
               >
-                {completed ? "⭐" : lvl.id}
-                
+                {completed ? "⭐" : lvl.boss ? lvl.boss.emoji : lvl.id}
+
+                {lvl.boss && (
+                  <span className="absolute -bottom-1.5 px-1.5 py-0.5 rounded-full text-[8px] font-black uppercase bg-red-600 text-white border border-red-300 shadow">
+                    BOSS
+                  </span>
+                )}
+
                 {/* Lock icon overlay for locked levels */}
                 {!unlocked && (
                   <span className="absolute -top-1 -right-1 text-xs bg-neutral-800 p-0.5 rounded-full border border-neutral-700">

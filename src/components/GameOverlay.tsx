@@ -15,6 +15,11 @@ interface GameOverlayProps {
   isCampaign?: boolean;
   onNextLevel?: () => void;
   onBackToMap?: () => void;
+  onAnalyzeRun?: () => void;
+  onShareDuel?: () => void;
+  onExportPng?: () => void;
+  gauntletNextLabel?: string;
+  onNextGauntletStage?: () => void;
 }
 
 function buildShareText(
@@ -45,10 +50,12 @@ function buildShareText(
 export function GameOverlay({
   status, score, moveCount, highestTile,
   trackEmoji, trackName, isDaily, onRestart, onContinue,
-  isCampaign, onNextLevel, onBackToMap,
+  isCampaign, onNextLevel, onBackToMap, onAnalyzeRun, onShareDuel,
+  onExportPng, gauntletNextLabel, onNextGauntletStage,
 }: GameOverlayProps) {
   const { isDark } = useTheme();
   const [copied, setCopied] = useState(false);
+  const [duelCopied, setDuelCopied] = useState(false);
 
   if (status !== "won" && status !== "over") return null;
 
@@ -95,7 +102,7 @@ export function GameOverlay({
 
   return (
     <div
-      className="absolute inset-0 rounded-3xl flex flex-col items-center justify-center z-50"
+      className="absolute inset-0 rounded-3xl flex flex-col items-center justify-center z-[45] overflow-y-auto py-4"
       style={{
         background: isWon
           ? isDark ? "rgba(30,28,60,0.95)" : "rgba(230,225,255,0.93)"
@@ -106,7 +113,7 @@ export function GameOverlay({
           : isDark ? "1px solid rgba(255,100,100,0.2)"  : "1px solid rgba(255,160,160,0.3)",
       }}
     >
-      <div className="win-overlay flex flex-col items-center gap-4 px-6 text-center">
+      <div className="win-overlay flex flex-col items-center gap-2.5 sm:gap-4 px-4 sm:px-6 text-center my-auto">
         {/* Daily challenge badge */}
         {isDaily && (
           <div
@@ -144,7 +151,7 @@ export function GameOverlay({
         {isWon ? (
           <>
             <div
-              className="text-6xl sm:text-7xl font-black mb-1"
+              className="text-4xl sm:text-7xl font-black mb-0.5 sm:mb-1"
               style={{
                 background: "linear-gradient(135deg, #ffd700, #ff6b6b, #9b59b6)",
                 WebkitBackgroundClip: "text",
@@ -172,6 +179,61 @@ export function GameOverlay({
             </div>
             <div className="flex gap-2 mt-2 flex-wrap justify-center">
               {shareBtn}
+              {onAnalyzeRun && (
+                <button
+                  onClick={onAnalyzeRun}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(100,90,180,0.2)" : "rgba(108,99,255,0.1)",
+                    border: `1px solid ${isDark ? "rgba(100,90,180,0.4)" : "rgba(108,99,255,0.28)"}`,
+                    color: isDark ? "#c4bcff" : "#4a3fa0",
+                  }}
+                >
+                  📊 Analyze Run
+                </button>
+              )}
+              {onShareDuel && (
+                <button
+                  onClick={() => {
+                    onShareDuel();
+                    setDuelCopied(true);
+                    setTimeout(() => setDuelCopied(false), 2200);
+                  }}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(6,182,212,0.18)" : "rgba(6,182,212,0.12)",
+                    border: "1px solid rgba(6,182,212,0.4)",
+                    color: isDark ? "#67e8f9" : "#0e7490",
+                  }}
+                >
+                  {duelCopied ? "✓ Duel Copied!" : "👻 Share Duel"}
+                </button>
+              )}
+              {onExportPng && (
+                <button
+                  onClick={onExportPng}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(245,158,11,0.18)" : "rgba(245,158,11,0.12)",
+                    border: "1px solid rgba(245,158,11,0.4)",
+                    color: isDark ? "#fbbf24" : "#b45309",
+                  }}
+                >
+                  🖼️ PNG Card
+                </button>
+              )}
+              {onNextGauntletStage && (
+                <button
+                  onClick={onNextGauntletStage}
+                  className="px-5 py-2 rounded-xl font-bold text-sm text-white transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: "linear-gradient(135deg, #f59e0b, #ec4899)",
+                    boxShadow: "0 4px 16px rgba(245,158,11,0.35)",
+                  }}
+                >
+                  {gauntletNextLabel || "Next Stage ➔"}
+                </button>
+              )}
               
               {isCampaign ? (
                 <>
@@ -257,6 +319,49 @@ export function GameOverlay({
             </div>
             <div className="flex gap-2 mt-1 flex-wrap justify-center">
               {shareBtn}
+              {onAnalyzeRun && (
+                <button
+                  onClick={onAnalyzeRun}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(100,90,180,0.2)" : "rgba(108,99,255,0.1)",
+                    border: `1px solid ${isDark ? "rgba(100,90,180,0.4)" : "rgba(108,99,255,0.28)"}`,
+                    color: isDark ? "#c4bcff" : "#4a3fa0",
+                  }}
+                >
+                  📊 Analyze Run
+                </button>
+              )}
+              {onShareDuel && (
+                <button
+                  onClick={() => {
+                    onShareDuel();
+                    setDuelCopied(true);
+                    setTimeout(() => setDuelCopied(false), 2200);
+                  }}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(6,182,212,0.18)" : "rgba(6,182,212,0.12)",
+                    border: "1px solid rgba(6,182,212,0.4)",
+                    color: isDark ? "#67e8f9" : "#0e7490",
+                  }}
+                >
+                  {duelCopied ? "✓ Duel Copied!" : "👻 Share Duel"}
+                </button>
+              )}
+              {onExportPng && (
+                <button
+                  onClick={onExportPng}
+                  className="px-4 py-2 rounded-xl font-bold text-sm transition-all hover:scale-105 active:scale-95"
+                  style={{
+                    background: isDark ? "rgba(245,158,11,0.18)" : "rgba(245,158,11,0.12)",
+                    border: "1px solid rgba(245,158,11,0.4)",
+                    color: isDark ? "#fbbf24" : "#b45309",
+                  }}
+                >
+                  🖼️ PNG Card
+                </button>
+              )}
               {isCampaign && (
                 <button
                   onClick={onBackToMap}

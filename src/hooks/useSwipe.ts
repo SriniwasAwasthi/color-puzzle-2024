@@ -42,16 +42,26 @@ export function useSwipe(
     if (!el || !active) return;
 
     const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 1) {
+        touchStart.current = null;
+        return;
+      }
       touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    };
+
+    const onTouchCancel = () => {
+      touchStart.current = null;
     };
 
     const onTouchEnd = (e: TouchEvent) => {
       if (!touchStart.current) return;
       const dx = e.changedTouches[0].clientX - touchStart.current.x;
       const dy = e.changedTouches[0].clientY - touchStart.current.y;
+      touchStart.current = null;
+
       const absDx = Math.abs(dx);
       const absDy = Math.abs(dy);
-      const threshold = 30;
+      const threshold = 20;
 
       if (Math.max(absDx, absDy) < threshold) return;
 
@@ -60,13 +70,14 @@ export function useSwipe(
       } else {
         onMove(dy > 0 ? "down" : "up");
       }
-      touchStart.current = null;
     };
 
     el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchcancel", onTouchCancel, { passive: true });
     el.addEventListener("touchend", onTouchEnd, { passive: true });
     return () => {
       el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchcancel", onTouchCancel);
       el.removeEventListener("touchend", onTouchEnd);
     };
   }, [ref, onMove, active]);
