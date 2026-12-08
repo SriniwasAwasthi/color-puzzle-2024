@@ -84,7 +84,7 @@ class MainActivity : ComponentActivity() {
       mediaPlaybackRequiresUserGesture = false
       allowFileAccess = false
       allowContentAccess = false
-      cacheMode = WebSettings.LOAD_DEFAULT
+      cacheMode = WebSettings.LOAD_NO_CACHE
       userAgentString = "$userAgentString Puzzle2024APK/1.0"
     }
 
